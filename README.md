@@ -4,7 +4,9 @@
 
 Find the container widths where a headline or button crosses a subject, a cover crop cuts it off, or the copy runs out of room. Hero Wrapcheck measures your browser’s layout at **every whole CSS pixel** in the range you choose.
 
-**[Open the project’s index.html](index.html)** after downloading and extracting the repository. No build, server, account or network connection required. [简体中文快速上手](#简体中文快速上手) · [Mobile screenshot](docs/mobile.png)
+**[Try the live demo](https://cysita.github.io/hero-wrapcheck/)** · **[Download the offline ZIP](https://github.com/Cysita/hero-wrapcheck/releases/download/v1.0.0/hero-wrapcheck-v1.0.0-offline.zip)** · [Release notes](https://github.com/Cysita/hero-wrapcheck/releases/tag/v1.0.0) · [简体中文快速上手](#简体中文快速上手) · [Mobile screenshot](docs/mobile.png)
+
+For offline use, extract the ZIP and open `index.html` in your browser. Keep the `assets` folder beside it. No build, server or account required.
 
 ![The working inspector at 744 px. Red stripes show where the last letter of “long” crosses the hiker’s protected rectangle.](docs/preview.png)
 
@@ -59,7 +61,7 @@ For the bundled example, the entire repair fits in one CSS override on top of th
 - **Image.** The image scale is the larger of the horizontal and vertical fit ratios. Each position percentage multiplies the space left over on that axis after scaling. Any part of the subject outside the frame counts as a crop. Stripes over the photo mark overlaps or clipped edges.
 - **Limits.** This tool measures the layout it generates. It does not import your site, infer subjects, follow motion, assess contrast or predict every browser’s font metrics. Inter covers Latin here. Other scripts use available fallback fonts. Check the integrated page, especially after changing fonts, global styles or breakpoints.
 
-**Privacy.** Images are decoded locally. The app uses no analytics, external requests or persistent storage. Reloading or resetting discards your work. HTML and JSON include your entered text. Neither includes your uploaded photo, its filename or its local path. Review the text before sharing exports.
+**Privacy.** The live demo loads its files from GitHub Pages. The offline ZIP runs without a network connection. Your photos and edits stay in the browser. The app uses no analytics or persistent storage. Reloading or resetting discards your work. HTML and JSON include your entered text. Neither includes your uploaded photo, its filename or its local path. Review the text before sharing exports.
 
 ## Reproduce the checks
 
@@ -75,7 +77,7 @@ python -X utf8 tests/check.py
 
 ## 简体中文快速上手
 
-下载并解压仓库，保留目录结构，双击 [index.html](index.html) 即可离线使用。示例中，480 和 1200 px 都正常。点标尺下的 **688 px**，再点一次减号，观察标题从两行变回三行。点 **Try a fix** 会试算修复方案，通过整个扫描范围后才会应用，点 **Undo fix** 可撤销。
+直接[在线试用](https://cysita.github.io/hero-wrapcheck/)，或[下载离线包](https://github.com/Cysita/hero-wrapcheck/releases/download/v1.0.0/hero-wrapcheck-v1.0.0-offline.zip)，完整解压后双击 `index.html`。示例中，480 和 1200 px 都正常。点标尺下的 **688 px**，再点一次减号，观察标题从两行变回三行。点 **Try a fix** 会试算修复方案，通过整个扫描范围后才会应用，点 **Undo fix** 可撤销。
 
 点 **Replace** 换图，在左侧原图框选需要保护的主体，填写标题和按钮文案。点击红色区间查看遮挡，点铅笔调整扫描范围。手机上从 **Edit image & copy** 进入编辑区。**Export** 可导出 CSS、HTML 片段和 JSON 证据。图片留在本机，HTML 和 JSON 会包含输入的文案。
 
