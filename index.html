@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find the widths where a responsive hero crops your subject or covers it with a headline or button. Test locally, one CSS pixel at a time.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob:; base-uri 'none'; form-action 'none'">
+  <title>Hero Wrapcheck — Responsive hero inspector</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <style id="fontFace">
+    @font-face {
+      font-family: "Wrapcheck Inter";
+      src: url("assets/inter-latin-wght-normal.woff2") format("woff2");
+      font-weight: 100 900;
+      font-display: swap;
+    }
+  </style>
+  <link rel="stylesheet" href="app.css">
+  <style id="recipe"></style>
+  <style id="trialRecipe"></style>
+  <script src="hero.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="helpIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><path d="M9 9a3 3 0 1 1 4.6 2.5Q12 12.4 12 14M12 17h.01"/></symbol>
+    <symbol id="resetIcon" viewBox="0 0 24 24"><path d="M3 9V3m0 6h6M3.5 9a9 9 0 1 1 0 6"/></symbol>
+    <symbol id="exportIcon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"/></symbol>
+    <symbol id="uploadIcon" viewBox="0 0 24 24"><path d="M12 15V3M6.8 8.2 12 3l5.2 5.2M3 15v5h18v-5"/></symbol>
+    <symbol id="arrowIcon" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+    <symbol id="editIcon" viewBox="0 0 24 24"><path d="m4 16 12-12q1-1 2 0l2 2q1 1 0 2L8 20l-5 1 1-5Zm10-10 4 4"/></symbol>
+    <symbol id="warningIcon" viewBox="0 0 24 24"><path d="M10.5 4a1.7 1.7 0 0 1 3 0l8.4 15a1.45 1.45 0 0 1-1.3 2H3.4a1.45 1.45 0 0 1-1.3-2zM12 9v5m0 3h.01"/></symbol>
+    <symbol id="checkIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m7 12 3 3 7-7"/></symbol>
+    <symbol id="minusIcon" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="plusIcon" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="eyeIcon" viewBox="0 0 24 24"><path d="M1.5 12q10.5-16 21 0-10.5 16-21 0Z"/><circle cx="12" cy="12" r="3.4"/></symbol>
+    <symbol id="fixIcon" viewBox="0 0 24 24"><path d="M21 5.8a6.2 6.2 0 0 1-7.8 7.8l-7.6 7.6a2 2 0 0 1-2.8-2.8l7.6-7.6A6.2 6.2 0 0 1 18.2 3l-4.3 4.3 2.8 2.8z"/></symbol>
+    <symbol id="closeIcon" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="copyIcon" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16Q3 16 3 14V5q0-2 2-2h9q2 0 2 2"/></symbol>
+  </svg>
+  <header>
+    <h1><img src="assets/mark.svg" width="34" height="29" alt="">Hero Wrapcheck</h1>
+    <nav aria-label="Tools">
+      <button id="help" class="plain" title="How it works" aria-label="How it works"><svg><use href="#helpIcon"/></svg><span>How it works</span></button>
+      <button id="reset" class="plain" title="Reset demo" aria-label="Reset demo"><svg><use href="#resetIcon"/></svg><span>Reset demo</span></button>
+      <button id="export" class="primary" disabled><svg><use href="#exportIcon"/></svg>Export</button>
+    </nav>
+  </header>
+  <noscript>This tool needs JavaScript to measure your browser's text layout.</noscript>
+  <main>
+    <aside id="editor" tabindex="-1" aria-label="Hero settings">
+      <div class="row">
+        <h2>Hero image</h2>
+        <button id="replace"><svg><use href="#uploadIcon"/></svg>Replace</button>
+        <input type="file" id="upload" accept="image/jpeg,image/png,image/webp" hidden>
+      </div>
+      <div id="thumbnail">
+        <img id="sourceImage" src="assets/alpine.webp" alt="Full source image" draggable="false">
+        <div id="selection" class="box" tabindex="0" role="group" aria-label="Subject. Arrow keys move, Shift and arrow keys resize. Exact coordinates in More settings." aria-describedby="position">
+          <i data-edge="nw"></i><i data-edge="ne"></i><i data-edge="se"></i><i data-edge="sw"></i>
+          <i data-edge="n"></i><i data-edge="e"></i><i data-edge="s"></i><i data-edge="w"></i>
+        </div>
+      </div>
+      <p id="position" class="sr"></p>
+      <p id="hint">Draw a box around your subject.</p>
+      <p id="fileMessage" role="status"></p>
+      <form id="settings" autocomplete="off" spellcheck="false" novalidate>
+        <section>
+          <h2>Copy</h2>
+          <label>Headline<textarea name="headline" id="headline" rows="1" maxlength="240" placeholder="Add a headline"></textarea></label>
+          <label>Button<input name="button" id="button" maxlength="80" placeholder="Optional button label"></label>
+        </section>
+        <section>
+          <h2>Layout</h2>
+          <div class="fields">
+            <label>Height<span class="number"><input name="height" type="number" min="120" max="1200" required>px</span></label>
+            <label>Type size<span class="number"><input name="size" type="number" min="16" max="180" required>px</span></label>
+            <label>Text width<span class="number"><input name="width" type="number" min="15" max="100" required>%</span></label>
+            <label><span id="insetLabel">Left inset</span><span class="number"><input name="inset" type="number" min="0" max="70" required>%</span></label>
+          </div>
+        </section>
+        <details id="more">
+          <summary><svg><use href="#arrowIcon"/></svg>More settings</summary>
+          <div class="fields">
+            <label>Text side<select name="side"><option value="left">Left</option><option value="right">Right</option></select></label>
+            <label>Text color<select name="ink"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+            <label>Typeface<select name="family"><option>Inter</option><option>Arial</option><option>Georgia</option><option>System</option></select></label>
+            <label>Weight<select name="weight"><option>400</option><option>600</option><option>700</option><option>850</option></select></label>
+            <label>Width limit<span class="number"><input name="limit" type="number" min="100" max="2560" required>px</span></label>
+            <label>Type scaling<select name="scale"><option value="fluid">Fluid</option><option value="fixed">Fixed</option></select></label>
+          </div>
+          <p id="formula"></p>
+          <h3>Image position</h3>
+          <div class="fields">
+            <label>Horizontal<span class="number"><input name="posX" type="number" min="0" max="100" required>%</span></label>
+            <label>Vertical<span class="number"><input name="posY" type="number" min="0" max="100" required>%</span></label>
+          </div>
+          <h3>Subject on source image</h3>
+          <div class="fields">
+            <label>Left<span class="number"><input name="x" type="number" min="0" max="99" step=".1" required>%</span></label>
+            <label>Top<span class="number"><input name="y" type="number" min="0" max="99" step=".1" required>%</span></label>
+            <label>Box width<span class="number"><input name="w" type="number" min="1" max="100" step=".1" required>%</span></label>
+            <label>Box height<span class="number"><input name="h" type="number" min="1" max="100" step=".1" required>%</span></label>
+          </div>
+        </details>
+      </form>
+      <p id="settingsError" role="alert"></p>
+      <a class="jump" href="#workspace">Back to preview</a>
+    </aside>
+
+    <article id="workspace" tabindex="-1" aria-label="Hero inspector">
+      <div class="toolbar row">
+        <div class="group">
+          <h2>Preview</h2>
+          <div id="status" role="status"><svg><use href="#warningIcon"/></svg><span>Preparing preview…</span></div>
+        </div>
+        <div class="group">
+          <div class="stepper">
+            <button class="plain" id="narrow" aria-label="One pixel narrower"><svg><use href="#minusIcon"/></svg></button>
+            <label><input id="current" type="number" required aria-label="Preview width in pixels"> px</label>
+            <button class="plain" id="widen" aria-label="One pixel wider"><svg><use href="#plusIcon"/></svg></button>
+          </div>
+          <label class="toggle"><svg><use href="#eyeIcon"/></svg>Guides<input id="guides" type="checkbox" role="switch" checked></label>
+        </div>
+      </div>
+      <div id="stage">
+        <div id="frame">
+          <div class="hw-hero" id="preview">
+            <img class="hw-photo" alt="" src="assets/alpine.webp">
+            <div class="hw-copy">
+              <h1 class="hw-title"></h1>
+              <span class="hw-button"></span>
+            </div>
+          </div>
+          <div id="annotations" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <section id="scan" aria-label="Width scan" aria-busy="true">
+        <div class="row">
+          <h2>Width scan</h2>
+          <div class="group">
+            <button id="rangeButton" aria-label="Edit scan range"><span>480 – 1200 px</span><svg><use href="#editIcon"/></svg></button>
+            <span class="resolution">1 px steps</span>
+          </div>
+        </div>
+        <div id="ruler">
+          <div id="ticks" aria-hidden="true"></div>
+          <div id="track"></div>
+          <div id="playhead"><span></span></div>
+          <input type="range" id="slider" aria-label="Inspect container width in pixels" aria-describedby="scanNote">
+        </div>
+        <div class="results">
+          <div id="issues"></div>
+          <button id="fix" disabled><svg><use href="#fixIcon"/></svg><span>Try a fix</span></button>
+        </div>
+        <div class="notes">
+          <p id="scanNote" aria-live="polite"></p>
+          <p id="fixNote" role="status"></p>
+        </div>
+        <a class="jump" href="#editor"><svg><use href="#editIcon"/></svg>Edit image &amp; copy</a>
+      </section>
+    </article>
+  </main>
+  <div id="probes" aria-hidden="true" inert></div>
+
+  <dialog id="guideDialog" aria-labelledby="helpTitle">
+    <div class="row"><h2 id="helpTitle">How it works</h2><button class="close plain" aria-label="Close"><svg><use href="#closeIcon"/></svg></button></div>
+    <ol>
+      <li><b>Scrub the width scan.</b> Stripes mark failing widths. Pick a range to jump inside it. Try the exact edges with the stepper or the slider’s arrow keys. Home and End take you to either end.</li>
+      <li><b>Replace the photo.</b> Choose or drop a JPG, PNG or WebP up to 12 MiB and 36 MP. Draw a rectangle on the full image. Drag inside either box to move it or pull a corner to resize. You can also use the subject fields in More settings.</li>
+      <li><b>Test your copy.</b> Type a headline and an optional button. Each edit rescans every integer container width in this browser. Type size is a cap in fluid mode. The preview scales to fit without changing the layout.</li>
+      <li><b>Try a fix.</b> Test a few alternative settings. A change is applied only if every scanned width passes. Undo to compare. Export the layout or share a report.</li>
+    </ol>
+    <h3>What counts as a failure?</h3>
+    <p>The subject extends outside a fixed-height cover image, a headline fragment or the button box overlaps it, or the copy is clipped by the hero. Touching edges are fine. Text rectangles include space around the ink.</p>
+    <p>This tests one layout, one subject and this browser’s fonts. It cannot judge contrast, detect faces or audit an existing site. Verify on the real page.</p>
+    <p>Everything runs locally. Reset and reload discard your edits. The JSON and HTML exports contain your copy and omit the photo.</p>
+  </dialog>
+  <dialog id="rangeDialog" aria-labelledby="rangeTitle">
+    <form id="rangeForm">
+      <div class="row"><h2 id="rangeTitle">Scan range</h2><button type="button" class="close plain" aria-label="Close"><svg><use href="#closeIcon"/></svg></button></div>
+      <p>Check every whole CSS pixel between 240 and 2560, including both endpoints.</p>
+      <div class="fields">
+        <label>Minimum<span class="number"><input id="min" type="number" min="240" max="2559" required>px</span></label>
+        <label>Maximum<span class="number"><input id="max" type="number" min="241" max="2560" required>px</span></label>
+      </div>
+      <button class="primary">Scan widths</button>
+    </form>
+  </dialog>
+  <dialog id="exportDialog" aria-labelledby="exportTitle">
+    <div class="row"><h2 id="exportTitle">Export</h2><button class="close plain" aria-label="Close"><svg><use href="#closeIcon"/></svg></button></div>
+    <div id="formats" role="group" aria-label="Export format">
+      <button data-format="css" aria-pressed="true">CSS</button>
+      <button data-format="html" aria-pressed="false">HTML</button>
+      <button data-format="json" aria-pressed="false">Report JSON</button>
+    </div>
+    <p id="exportHint"></p>
+    <textarea id="output" aria-label="Export contents" readonly wrap="off" spellcheck="false"></textarea>
+    <div class="row actions">
+      <button id="copy"><svg><use href="#copyIcon"/></svg>Copy</button>
+      <button id="download" class="primary"><svg><use href="#exportIcon"/></svg><span>Download CSS</span></button>
+    </div>
+    <p id="exportResult" role="status"></p>
+  </dialog>
+</body>
+</html>
